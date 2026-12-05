@@ -3,68 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
-<title>1v1 Arena</title>
+<title>1v1 Neon Arena</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:#0b0e14;color:#fff;display:flex;flex-direction:column;align-items:center}
-.top{width:100%;max-width:600px;padding:15px;display:flex;justify-content:space-between;background:#151b26}
-.btn{padding:10px 14px;border:none;border-radius:8px;font-weight:bold;color:#fff}
-.sim{background:#3b82f6}.live{background:#e11d48}.on{background:#10b981}
-.sc{display:flex;justify-content:space-around;width:95%;max-width:600px;margin:15px 0;padding:15px;background:#151b26;border-radius:12px;font-size:1.4rem;font-weight:bold}
-.box{width:95%;max-width:600px;height:380px;background:#151b26;border-radius:16px;display:flex;justify-content:center;align-items:center;text-align:center;overflow:hidden}
-.lnk{background:#000;padding:10px;margin-top:10px;color:#00f2fe;font-family:monospace;word-break:break-all}
-#g1,#g2{width:100%;height:100%;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}
-.bar{width:100%;height:35px;background:#ff0844;border-radius:20px;overflow:hidden;margin-bottom:30px}
-#fill{height:100%;width:50%;background:#00f2fe}
-.tap{width:100%;height:130px;border:none;border-radius:15px;background:#00f2fe;font-size:1.5rem;font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;user-select:none}
+body{background:#06080f;color:#fff;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 20%,#161e38,#06080f 70%)}
+.sh{position:absolute;border:2px solid #00f2fe44;box-shadow:0 0 20px #00f2fe33;animation:fl 12s infinite linear}
+.s1{width:120px;height:120px;top:10%;left:5%;border-radius:20px}
+.s2{width:160px;height:160px;bottom:10%;right:8%;border-radius:50%;border-color:#ff084444;animation-duration:16s}
+@keyframes fl{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-30px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
+.top{width:100%;max-width:600px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:#0f1423;border-bottom:2px solid #00f2fe}
+.btn{padding:10px 14px;border:none;border-radius:10px;font-weight:900;color:#fff}
+.sim{background:linear-gradient(45deg,#2563eb,#00f2fe)}.live{background:linear-gradient(45deg,#e11d48,#ff0844)}.on{background:#10b981}
+.sc{display:flex;justify-content:space-between;align-items:center;width:95%;max-width:600px;margin:14px 0;padding:12px 20px;background:#12182a;border:2px solid #2e3b5e;border-radius:18px}
+.pl{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:900}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.box{width:95%;max-width:600px;height:420px;background:#0c111e;border:2px solid #a855f7;border-radius:22px;box-shadow:0 0 30px #a855f755;display:flex;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.lnk{background:#05070c;padding:10px;margin-top:12px;color:#00f2fe;border:1px dashed #00f2fe;border-radius:8px;font-family:monospace;word-break:break-all}
+canvas{width:100%;height:100%;display:none;touch-action:none}
+#g1{width:100%;height:100%;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}
 </style>
 </head>
 <body>
+<div class="bg"><div class="sh s1"></div><div class="sh s2"></div></div>
 <div class="top">
-<b style="color:#00f2fe">⚡ 1v1 ARENA</b>
+<b style="color:#00f2fe">⚡ NEON 1v1</b>
 <div>
 <button class="btn sim" onclick="startSim()">🤖 Vorschau</button>
-<button class="btn live" id="lb" onclick="goLive()">🔴 LIVE GEHEN</button>
+<button class="btn live" id="lb" onclick="goLive()">🔴 LIVE</button>
 </div>
 </div>
 <div class="sc">
-<div>P1: <span id="s1">0</span></div>
-<div>ZIEL: 5</div>
-<div>P2: <span id="s2">0</span></div>
+<div class="pl"><div class="av" style="border:2px solid #00f2fe">🤖</div><span style="color:#00f2fe" id="s1">0</span></div>
+<div style="background:#1e293b;padding:6px 14px;border-radius:20px;font-weight:900;color:#c084fc">ZIEL: 5</div>
+<div class="pl"><span style="color:#ff0844" id="s2">0</span><div class="av" style="border:2px solid #ff0844">👾</div></div>
 </div>
 <div class="box">
-<div id="lob">
-<h2 id="tit">Bereit?</h2>
-<p id="sub">Drücke LIVE GEHEN oder Vorschau.</p>
+<div id="lob" style="padding:20px">
+<h2 id="tit" style="font-size:1.8rem">1v1 CYBER ARENA</h2>
+<p id="sub" style="color:#94a3b8;margin-top:8px">Drücke Vorschau für die Minispiele!</p>
 <div id="lnk" class="lnk" style="display:none"></div>
 </div>
-<div id="g1" onpointerdown="c1()"><h1 id="g1t">WARTE...</h1></div>
-<div id="g2">
-<div class="bar"><div id="fill"></div></div>
-<button class="tap" onpointerdown="c2()">⚡ TIPPEN ⚡</button>
-</div>
+<div id="g1" onpointerdown="c1()"><h1 id="g1t" style="font-size:2rem">WARTE...</h1></div>
+<canvas id="cv" width="400" height="420"></canvas>
 </div>
 <script>
-let lv=false,sm=false,sc=[0,0],g=0,rdy=false,t1,t2,p=50;
+let lv=false,sm=false,p1=0,p2=0,rdy=false,locked=false,t1,t2,raf;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let bx=200,by=210,vx=4,vy=5,px1=200,px2=200;
+window.extraGames=[];
 function goLive(){
 lv=!lv;const b=document.getElementById('lb'),l=document.getElementById('lnk');
 if(lv){b.classList.add('on');b.innerText='🟢 LIVE';l.style.display='block';l.innerText=location.origin+'?r='+Math.random().toString(36).substr(2,5).toUpperCase();document.getElementById('tit').innerText='Warte auf 2 Spieler...';}
-else{b.classList.remove('on');b.innerText='🔴 LIVE GEHEN';l.style.display='none';document.getElementById('tit').innerText='Pausiert';}
+else{b.classList.remove('on');b.innerText='🔴 LIVE';l.style.display='none';document.getElementById('tit').innerText='Pausiert';}
 }
-function startSim(){sm=true;sc=[0,0];upd();nxt();}
+function startSim(){sm=true;p1=0;p2=0;upd();nxt();}
 function nxt(){
-clearTimeout(t1);clearInterval(t2);
-['lob','g1','g2'].forEach(i=>document.getElementById(i).style.display='none');
-if(sc[0]>=5||sc[1]>=5){document.getElementById('lob').style.display='block';document.getElementById('tit').innerText=(sc[0]>=5?'P1':'BOT')+' GEWINNT!';return;}
-g=(sc[0]+sc[1])%2;
-if(g===0){const b=document.getElementById('g1');b.style.display='flex';b.style.background='#7f1d1d';document.getElementById('g1t').innerText='WARTE...';rdy=false;t1=setTimeout(()=>{rdy=true;b.style.background='#10b981';document.getElementById('g1t').innerText='JETZT!';t2=setTimeout(()=>{if(rdy)win(1)},380);},1500+Math.random()*2000);}
-else{document.getElementById('g2').style.display='flex';p=50;document.getElementById('fill').style.width='50%';t2=setInterval(()=>{p-=4;document.getElementById('fill').style.width=p+'%';if(p<=0)win(1);},160);}
+clearTimeout(t1);clearTimeout(t2);cancelAnimationFrame(raf);locked=false;
+document.getElementById('lob').style.display='none';document.getElementById('g1').style.display='none';
+cv.style.display='none';cv.onpointerdown=null;cv.onpointermove=null;
+if(p1>=5||p2>=5){document.getElementById('lob').style.display='block';document.getElementById('tit').innerText=(p1>=5?'🏆 SPIELER 1':'🏆 BOT')+' GEWINNT!';sm=false;return;}
+const total=2+window.extraGames.length;
+const pick=Math.floor(Math.random()*total);
+if(pick===0){
+const b=document.getElementById('g1');b.style.display='flex';b.style.background='#450a0a';
+document.getElementById('g1t').innerText='NICHT TIPPEN...\nWARTE AUF GRÜN!';rdy=false;
+t1=setTimeout(()=>{rdy=true;b.style.background='#059669';document.getElementById('g1t').innerText='⚡ JETZT TIPPEN! ⚡';t2=setTimeout(()=>{if(rdy)win(2)},420);},1500+Math.random()*2000);
+}else if(pick===1){
+cv.style.display='block';bx=200;by=210;vx=(Math.random()>0.5?4:-4);vy=5;px1=200;px2=200;
+cv.onpointermove=e=>{const r=cv.getBoundingClientRect();px1=Math.max(45,Math.min(355,(e.clientX-r.left)*(400/r.width)));};
+loopHockey();
+}else{cv.style.display='block';window.extraGames.at(pick-2)(cv,ctx,win);}
 }
-function c1(){if(sm)win(rdy?0:1);}
-function c2(){if(sm){p+=6;document.getElementById('fill').style.width=p+'%';if(p>=100)win(0);}}
-function win(i){rdy=false;clearTimeout(t1);clearInterval(t2);sc[i]++;upd();setTimeout(nxt,700);}
-function upd(){document.getElementById('s1').innerText=sc[0];document.getElementById('s2').innerText=sc[1];}
+function c1(){if(sm&&!locked)win(rdy?1:2);}
+function loopHockey(){
+if(locked)return;
+ctx.fillStyle='#090d16';ctx.fillRect(0,0,400,420);
+ctx.strokeStyle='#a855f744';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,210);ctx.lineTo(400,210);ctx.stroke();
+px2+=(bx-px2)*0.09;px2=Math.max(45,Math.min(355,px2));
+bx+=vx;by+=vy;if(bx<14||bx>386)vx=-vx;
+if(by>375&&by<395&&Math.abs(bx-px1)<52){vy=-Math.abs(vy)*1.05;vx+=(bx-px1)*0.12;}
+if(by<45&&by>25&&Math.abs(bx-px2)<52){vy=Math.abs(vy)*1.05;vx+=(bx-px2)*0.12;}
+ctx.fillStyle='#ff0844';ctx.fillRect(px2-45,25,90,14);
+ctx.fillStyle='#00f2fe';ctx.fillRect(px1-45,381,90,14);
+ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(bx,by,12,0,Math.PI*2);ctx.fill();
+if(by<0){win(1);return;}if(by>420){win(2);return;}
+raf=requestAnimationFrame(loopHockey);
+}
+function win(who){
+if(locked)return;locked=true;rdy=false;clearTimeout(t1);clearTimeout(t2);cancelAnimationFrame(raf);
+if(who===1)p1++;else p2++;upd();setTimeout(nxt,850);
+}
+function upd(){document.getElementById('s1').innerText=p1;document.getElementById('s2').innerText=p2;}
 </script>
+<script src="g3.js"></script>
 </body>
 </html>
 
