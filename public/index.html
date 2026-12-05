@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>1v1 Arena</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
+body{background:#0b0e14;color:#fff;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;max-width:600px;padding:15px;display:flex;justify-content:space-between;background:#151b26}
+.btn{padding:10px 14px;border:none;border-radius:8px;font-weight:bold;color:#fff}
+.sim{background:#3b82f6}.live{background:#e11d48}.on{background:#10b981}
+.sc{display:flex;justify-content:space-around;width:95%;max-width:600px;margin:15px 0;padding:15px;background:#151b26;border-radius:12px;font-size:1.4rem;font-weight:bold}
+.box{width:95%;max-width:600px;height:380px;background:#151b26;border-radius:16px;display:flex;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.lnk{background:#000;padding:10px;margin-top:10px;color:#00f2fe;font-family:monospace;word-break:break-all}
+#g1,#g2{width:100%;height:100%;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+.bar{width:100%;height:35px;background:#ff0844;border-radius:20px;overflow:hidden;margin-bottom:30px}
+#fill{height:100%;width:50%;background:#00f2fe}
+.tap{width:100%;height:130px;border:none;border-radius:15px;background:#00f2fe;font-size:1.5rem;font-weight:900}
+</style>
+</head>
+<body>
+<div class="top">
+<b style="color:#00f2fe">⚡ 1v1 ARENA</b>
+<div>
+<button class="btn sim" onclick="startSim()">🤖 Vorschau</button>
+<button class="btn live" id="lb" onclick="goLive()">🔴 LIVE GEHEN</button>
+</div>
+</div>
+<div class="sc">
+<div>P1: <span id="s1">0</span></div>
+<div>ZIEL: 5</div>
+<div>P2: <span id="s2">0</span></div>
+</div>
+<div class="box">
+<div id="lob">
+<h2 id="tit">Bereit?</h2>
+<p id="sub">Drücke LIVE GEHEN oder Vorschau.</p>
+<div id="lnk" class="lnk" style="display:none"></div>
+</div>
+<div id="g1" onpointerdown="c1()"><h1 id="g1t">WARTE...</h1></div>
+<div id="g2">
+<div class="bar"><div id="fill"></div></div>
+<button class="tap" onpointerdown="c2()">⚡ TIPPEN ⚡</button>
+</div>
+</div>
+<script>
+let lv=false,sm=false,sc=[0,0],g=0,rdy=false,t1,t2,p=50;
+function goLive(){
+lv=!lv;const b=document.getElementById('lb'),l=document.getElementById('lnk');
+if(lv){b.classList.add('on');b.innerText='🟢 LIVE';l.style.display='block';l.innerText=location.origin+'?r='+Math.random().toString(36).substr(2,5).toUpperCase();document.getElementById('tit').innerText='Warte auf 2 Spieler...';}
+else{b.classList.remove('on');b.innerText='🔴 LIVE GEHEN';l.style.display='none';document.getElementById('tit').innerText='Pausiert';}
+}
+function startSim(){sm=true;sc=[0,0];upd();nxt();}
+function nxt(){
+clearTimeout(t1);clearInterval(t2);
+['lob','g1','g2'].forEach(i=>document.getElementById(i).style.display='none');
+if(sc[0]>=5||sc[1]>=5){document.getElementById('lob').style.display='block';document.getElementById('tit').innerText=(sc[0]>=5?'P1':'BOT')+' GEWINNT!';return;}
+g=(sc[0]+sc[1])%2;
+if(g===0){const b=document.getElementById('g1');b.style.display='flex';b.style.background='#7f1d1d';document.getElementById('g1t').innerText='WARTE...';rdy=false;t1=setTimeout(()=>{rdy=true;b.style.background='#10b981';document.getElementById('g1t').innerText='JETZT!';t2=setTimeout(()=>{if(rdy)win(1)},380);},1500+Math.random()*2000);}
+else{document.getElementById('g2').style.display='flex';p=50;document.getElementById('fill').style.width='50%';t2=setInterval(()=>{p-=4;document.getElementById('fill').style.width=p+'%';if(p<=0)win(1);},160);}
+}
+function c1(){if(sm)win(rdy?0:1);}
+function c2(){if(sm){p+=6;document.getElementById('fill').style.width=p+'%';if(p>=100)win(0);}}
+function win(i){rdy=false;clearTimeout(t1);clearInterval(t2);sc[i]++;upd();setTimeout(nxt,700);}
+function upd(){document.getElementById('s1').innerText=sc[0];document.getElementById('s2').innerText=sc[1];}
+</script>
+</body>
+</html>
 
